@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Purple Particle System</title>
+    <style>
+        /* 1. Main Scene Styles */
+        body { 
+            margin: 0; 
+            padding: 0;
+            overflow: hidden; 
+            background: #000; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+        }
+
+        #three-canvas { 
+            width: 100vw; 
+            height: 100vh; 
+            display: block; 
+        }
+
+        /* 2. Movable Face Cam Styles */
+        #video-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 240px;
+            min-width: 120px;
+            height: auto;
+            border: 2px solid #bc13fe;
+            border-radius: 12px;
+            overflow: hidden;
+            z-index: 100;
+            background: #1a1a1a;
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.4);
+            transition: border-color 0.3s ease;
+        }
+
+        #video-container:hover {
+            border-color: #e07bff;
+        }
+
+        #video-header {
+            padding: 8px;
+            cursor: move;
+            background: #bc13fe;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            user-select: none;
+        }
+
+        .input_video {
+            width: 100%;
+            display: block;
+            background: #000;
+            transform: scaleX(-1); /* Mirror view */
+        }
+
+        #resizer {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, transparent 50%, #bc13fe 50%);
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            cursor: nwse-resize;
+        }
+
+        /* 3. UI Text Overlay */
+        #ui {
+            position: absolute; 
+            top: 30px; 
+            left: 30px;
+            color: #bc13fe; 
+            font-size: 1.8rem; 
+            font-weight: bold;
+            pointer-events: none;
+            text-shadow: 0 0 15px rgba(188, 19, 254, 0.6);
+        }
+
+        .controls {
+            position: absolute; 
+            bottom: 30px; 
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.8); 
+            font-size: 0.9rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(188, 19, 254, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        strong { color: #e07bff; }
+    </style>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <!-- Draggable Face Camera -->
+    <div id="video-container">
+        <div id="video-header">✥ Drag to Move</div>
+        <video class="input_video"></video>
+        <div id="resizer" title="Drag to Resize"></div>
+    </div>
+
+    <!-- 3D Render Area -->
+    <canvas id="three-canvas"></canvas>
+    
+    <!-- Dynamic Feedback UI -->
+    <div id="ui">Shape: <span id="gesture-name">Detecting...</span></div>
+    
+    <!-- Legend -->
+    <div class="controls">
+        🤏 <strong>Pinch</strong>: Heart | ✌️ <strong>Peace</strong>: Flower | 🖐️ <strong>Palm</strong>: Saturn | ✊ <strong>Fist</strong>: Reset
+    </div>
+
+    <!-- Your logic file -->
+    <script src="app.js"></script>
+
+</body>
+</html>

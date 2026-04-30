@@ -1,0 +1,39 @@
+#video-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 240px; /* Default Width */
+    height: auto;
+    border: 2px solid #bc13fe;
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 100;
+    background: #000;
+    box-shadow: 0 0 15px rgba(188, 19, 254, 0.5);
+}
+
+#video-header {
+    padding: 5px;
+    cursor: move;
+    background: #bc13fe;
+    color: white;
+    font-size: 10px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.input_video {
+    width: 100%;
+    display: block;
+    transform: scaleX(-1); /* Flips camera so it acts like a mirror */
+}
+
+#resizer {
+    width: 15px;
+    height: 15px;
+    background: #bc13fe;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    cursor: nwse-resize;
+}
